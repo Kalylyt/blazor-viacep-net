@@ -1,0 +1,35 @@
+﻿@page "/"
+@using BlazorViaCep.Models
+@inject HttpClient Http
+
+<h3>Consulta CEP</h3>
+
+<input @bind="cep" placeholder="Digite o CEP" />
+
+<button @onclick="BuscarCep">
+    Buscar
+</button>
+
+@if (dados != null)
+{
+    <hr />
+
+    <p><b>Rua:</b> @dados.Logradouro</p>
+    <p><b>Bairro:</b> @dados.Bairro</p>
+    <p><b>Cidade:</b> @dados.Localidade</p>
+    <p><b>UF:</b> @dados.Uf</p>
+}
+
+@code {
+
+    string cep = "";
+
+    ViaCep? dados;
+
+    async Task BuscarCep()
+    {
+        dados = await Http.GetFromJsonAsync<ViaCep>(
+            $"https://viacep.com.br/ws/{cep}/json/"
+        );
+    }
+}
